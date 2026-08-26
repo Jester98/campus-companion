@@ -359,6 +359,20 @@
 </div>
 
 <script>
+// ---------- STORAGE HELPERS ----------
+function saveData(){
+  localStorage.setItem('cc_data', JSON.stringify({
+    userName, classes, classId, tasks, taskId,
+    notes, noteId, courses, courseId, reminders, reminderId,
+    theme: document.body.getAttribute('data-theme')
+  }));
+}
+function loadData(){
+  const raw = localStorage.getItem('cc_data');
+  if(!raw) return null;
+  try { return JSON.parse(raw); } catch(e){ return null; }
+}
+
 const titles = {
   home:['Good morning','Thursday, July 10 · 2 classes today'],
   schedule:['Your schedule',''],
@@ -369,9 +383,7 @@ const titles = {
   timer:['Study timer','Pick a focus block and go'],
   reminders:['Reminders','Quick nudges, no calendar needed']
 };
-
 let userName = '';
-
 function setHeader(key){
   const title = key === 'home' && userName ? titles[key][0] + ', ' + userName : titles[key][0];
   document.getElementById('screenTitle').textContent = title;
@@ -383,7 +395,6 @@ function setHeader(key){
     document.getElementById('screenSub').textContent = titles[key][1];
   }
 }
-
 function homeSubtitle(){
   const now = new Date();
   const dateStr = now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'});
@@ -392,7 +403,6 @@ function homeSubtitle(){
   const classWord = count === 1 ? 'class' : 'classes';
   return dateStr + ' · ' + count + ' ' + classWord + ' today';
 }
-
 function submitName(){
   const input = document.getElementById('onboardingName');
   const value = input.value.trim();
@@ -400,11 +410,11 @@ function submitName(){
   document.getElementById('onboarding').classList.add('hidden');
   document.getElementById('settingsName').textContent = userName;
   setHeader('home');
+  saveData();
 }
 document.getElementById('onboardingName').addEventListener('keydown', e=>{
   if(e.key==='Enter') submitName();
 });
-
 function switchTab(tab){
   document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
   document.getElementById('screen-'+tab).classList.remove('hidden');
@@ -413,7 +423,6 @@ function switchTab(tab){
   if(btn) btn.classList.add('active');
   setHeader(tab);
 }
-
 let lastTab = 'home';
 function openSettings(){
   lastTab = document.querySelector('.navbtn.active') ? document.querySelector('.navbtn.active').dataset.tab : 'home';
@@ -422,14 +431,12 @@ function openSettings(){
   document.getElementById('screenTitle').textContent = 'Settings';
   document.getElementById('screenSub').textContent = 'Appearance, account, about';
 }
-function closeSettings(){
-  switchTab(lastTab);
-}
+function closeSettings(){ switchTab(lastTab); }
 function setTheme(theme){
   document.body.setAttribute('data-theme', theme);
   document.getElementById('themeToggle').checked = theme === 'dark';
+  saveData();
 }
-
 function openTool(tool){
   document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
   document.getElementById('screen-'+tool).classList.remove('hidden');
@@ -438,13 +445,11 @@ function openTool(tool){
   if(btn) btn.classList.add('active');
   setHeader(tool);
 }
-
 // ---------- Schedule ----------
 const dayOrder = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
 let classes = [];
 let classId = 1;
 let editingClassId = null;
-
 function renderSchedule(){
   const list = document.getElementById('scheduleList');
   list.innerHTML = '';
@@ -480,7 +485,6 @@ function renderSchedule(){
     sub.textContent = homeSubtitle();
   }
 }
-
 function renderHomeToday(){
   const list = document.getElementById('homeToday');
   if(!list) return;
@@ -496,7 +500,6 @@ function renderHomeToday(){
       <p class="small muted" style="margin:0;">${c.location}</p>
     </div>`).join('');
 }
-
 function submitClass(){
   const name = document.getElementById('classNameInput').value.trim();
   const day = document.getElementById('classDayInput').value;
@@ -513,8 +516,8 @@ function submitClass(){
   document.getElementById('classTimeInput').value='';
   document.getElementById('classLocationInput').value='';
   renderSchedule();
+  saveData();
 }
-
 function startEditClass(id){
   const c = classes.find(c=>c.id===id);
   if(!c) return;
@@ -527,7 +530,6 @@ function startEditClass(id){
   document.getElementById('classSubmitBtn').textContent = 'Save changes';
   document.getElementById('cancelEditClass').style.display = 'inline';
 }
-
 function cancelEditClass(){
   editingClassId = null;
   document.getElementById('classNameInput').value='';
@@ -537,18 +539,15 @@ function cancelEditClass(){
   document.getElementById('classSubmitBtn').textContent = 'Add class';
   document.getElementById('cancelEditClass').style.display = 'none';
 }
-
 function deleteClass(id){
   classes = classes.filter(c=>c.id!==id);
   if(editingClassId===id) cancelEditClass();
   renderSchedule();
+  saveData();
 }
-renderSchedule();
-
 // ---------- Tasks ----------
 let tasks = [];
 let taskId = 1;
-
 function renderTasks(){
   const list = document.getElementById('taskList');
   list.innerHTML = '';
@@ -576,7 +575,6 @@ function renderTasks(){
   });
   renderHomeDue();
 }
-
 function renderHomeDue(){
   const list = document.getElementById('homeDue');
   if(!list) return;
@@ -589,266 +587,6 @@ function renderHomeDue(){
     <div class="card">
       <div class="row"><h3>${t.title}</h3><span class="tag tag-coral">${t.due}</span></div>
       <p class="small muted" style="margin:0;">${t.course}</p>
-    </div>`).join('');
-}
-function toggleTask(id){
-  tasks = tasks.map(t=> t.id===id ? {...t, done:!t.done} : t);
-  renderTasks();
-}
-function removeTask(id){
-  tasks = tasks.filter(t=>t.id!==id);
-  renderTasks();
-}
-function formatDueDate(dateStr){
-  if(!dateStr) return 'No date';
-  const [y,m,d] = dateStr.split('-').map(Number);
-  const date = new Date(y, m-1, d);
-  return date.toLocaleDateString('en-US', {month:'short', day:'numeric'});
-}
-function addTask(){
-  const input = document.getElementById('newTaskInput');
-  const courseInput = document.getElementById('newTaskCourse');
-  const dueInput = document.getElementById('newTaskDue');
-  if(!input.value.trim()) return;
-  tasks.push({
-    id:taskId++,
-    title:input.value.trim(),
-    course: courseInput.value.trim() || 'General',
-    due: formatDueDate(dueInput.value),
-    done:false
-  });
-  input.value=''; courseInput.value=''; dueInput.value='';
-  renderTasks();
-}
-renderTasks();
-
-// ---------- Notes ----------
-let notes = [];
-let noteId = 1;
-function renderNotes(){
-  const list = document.getElementById('noteList');
-  list.innerHTML = '';
-  const active = notes.filter(n=>!n.archived);
-  if(active.length===0){
-    list.innerHTML = '<p class="small muted" style="text-align:center;margin-top:12px;">No notes yet. Add one below.</p>';
-  }
-  active.forEach(n=>{
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="row"><h3>${n.title}</h3><span class="small muted">${n.date}</span></div>
-      <p class="small" style="margin:2px 0 6px;color:var(--accent-strong);font-weight:500;">${n.course}</p>
-      <p class="small muted" style="margin:0 0 8px;">${n.body}</p>
-      <div style="text-align:right;">
-        <button class="ghost-btn" onclick="archiveNote(${n.id})" style="font-size:11px;padding:5px 10px;">Archive</button>
-      </div>`;
-    list.appendChild(card);
-  });
-  const countEl = document.getElementById('archiveCount');
-  if(countEl) countEl.textContent = notes.filter(n=>n.archived).length;
-}
-function addNote(){
-  const title = document.getElementById('newNoteTitle');
-  const body = document.getElementById('newNoteBody');
-  if(!title.value.trim()) return;
-  notes.unshift({id:noteId++, title:title.value.trim(), course:'General', body:body.value.trim()||'—', date:'Today', archived:false});
-  title.value=''; body.value='';
-  renderNotes();
-}
-function archiveNote(id){
-  notes = notes.map(n=> n.id===id ? {...n, archived:true} : n);
-  renderNotes();
-  renderArchive();
-}
-function unarchiveNote(id){
-  notes = notes.map(n=> n.id===id ? {...n, archived:false} : n);
-  renderArchive();
-  renderNotes();
-}
-function deleteArchivedNote(id){
-  notes = notes.filter(n=>n.id!==id);
-  renderArchive();
-  renderNotes();
-}
-function renderArchive(){
-  const list = document.getElementById('archiveList');
-  if(!list) return;
-  const archived = notes.filter(n=>n.archived);
-  list.innerHTML = '';
-  if(archived.length===0){
-    list.innerHTML = '<p class="small muted" style="text-align:center;margin-top:20px;">No archived notes yet.</p>';
-    return;
-  }
-  archived.forEach(n=>{
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="row"><h3>${n.title}</h3><span class="small muted">${n.date}</span></div>
-      <p class="small" style="margin:2px 0 6px;color:var(--accent-strong);font-weight:500;">${n.course}</p>
-      <p class="small muted" style="margin:0 0 8px;">${n.body}</p>
-      <div class="row">
-        <button class="ghost-btn" onclick="unarchiveNote(${n.id})" style="font-size:11px;padding:5px 10px;">Restore</button>
-        <button class="del-x" onclick="deleteArchivedNote(${n.id})" aria-label="Delete">&times;</button>
-      </div>`;
-    list.appendChild(card);
-  });
-}
-function openArchive(){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
-  document.getElementById('screen-archive').classList.remove('hidden');
-  document.getElementById('screenTitle').textContent = 'Archived notes';
-  document.getElementById('screenSub').textContent = 'Old notes, kept out of the way';
-  renderArchive();
-}
-renderNotes();
-
-// ---------- GPA ----------
-const gradePoints = {'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D':1,'F':0};
-let courses = [];
-let courseId = 1;
-function renderCourses(){
-  const wrap = document.getElementById('courseRows');
-  wrap.innerHTML = '';
-  if(courses.length===0){
-    wrap.innerHTML = '<p class="small muted" style="text-align:center;margin:8px 0 14px;">No courses yet. Add one below.</p>';
-  }
-  courses.forEach(c=>{
-    const row = document.createElement('div');
-    row.className = 'course-row';
-    const options = Object.keys(gradePoints).map(g=>`<option value="${g}" ${g===c.grade?'selected':''}>${g}</option>`).join('');
-    row.innerHTML = `
-      <input type="text" value="${c.name}" onchange="updateCourse(${c.id},'name',this.value)">
-      <input type="number" value="${c.credits}" min="1" max="6" onchange="updateCourse(${c.id},'credits',this.value)">
-      <select onchange="updateCourse(${c.id},'grade',this.value)">${options}</select>
-      <button class="del-x" onclick="removeCourse(${c.id})">&times;</button>`;
-    wrap.appendChild(row);
-  });
-  computeGPA();
-}
-function updateCourse(id, field, value){
-  courses = courses.map(c=> c.id===id ? {...c, [field]: field==='credits'?Number(value):value} : c);
-  computeGPA();
-}
-function addCourseRow(){
-  courses.push({id:courseId++, name:'New course', credits:3, grade:'A'});
-  renderCourses();
-}
-function removeCourse(id){
-  courses = courses.filter(c=>c.id!==id);
-  renderCourses();
-}
-function computeGPA(){
-  let totalPoints=0, totalCredits=0;
-  courses.forEach(c=>{ totalPoints += gradePoints[c.grade]*c.credits; totalCredits += c.credits; });
-  const gpa = totalCredits ? (totalPoints/totalCredits) : 0;
-  document.getElementById('gpaResult').textContent = gpa.toFixed(2);
-  const homeGpa = document.getElementById('homeGpa');
-  if(homeGpa) homeGpa.textContent = gpa.toFixed(2);
-}
-renderCourses();
-
-// ---------- Timer ----------
-let timerSeconds = 25*60;
-let timerTotal = 25*60;
-let timerRunning = false;
-let timerInterval = null;
-function formatTime(s){
-  const m = Math.floor(s/60).toString().padStart(2,'0');
-  const sec = (s%60).toString().padStart(2,'0');
-  return m+':'+sec;
-}
-function renderHomeTimer(){
-  const el = document.getElementById('homeTimer');
-  if(!el) return;
-  if(timerRunning){
-    el.textContent = formatTime(timerSeconds) + ' remaining';
-  } else if(timerSeconds < timerTotal && timerSeconds > 0){
-    el.textContent = formatTime(timerSeconds) + ' paused';
-  } else if(timerSeconds === 0){
-    el.textContent = 'Session complete';
-  } else {
-    el.textContent = 'Start a session';
-  }
-}
-function setTimer(mins){
-  timerSeconds = mins*60;
-  timerTotal = mins*60;
-  timerRunning=false;
-  clearInterval(timerInterval);
-  document.getElementById('timerToggle').textContent='Start';
-  document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
-  document.getElementById('timerLabel').textContent = 'Focus session';
-  renderHomeTimer();
-}
-function toggleTimer(){
-  const btn = document.getElementById('timerToggle');
-  if(timerRunning){
-    timerRunning=false; clearInterval(timerInterval); btn.textContent='Start';
-    renderHomeTimer();
-  } else {
-    timerRunning=true; btn.textContent='Pause';
-    timerInterval = setInterval(()=>{
-      timerSeconds--;
-      if(timerSeconds<=0){
-        clearInterval(timerInterval); timerRunning=false;
-        document.getElementById('timerLabel').textContent='Session complete';
-        btn.textContent='Start'; timerSeconds=0;
-      }
-      document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
-      renderHomeTimer();
-    },1000);
-  }
-  renderHomeTimer();
-}
-function resetTimer(){
-  timerSeconds = timerTotal;
-  timerRunning=false; clearInterval(timerInterval);
-  document.getElementById('timerToggle').textContent='Start';
-  document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
-  document.getElementById('timerLabel').textContent='Focus session';
-  renderHomeTimer();
-}
-renderHomeTimer();
-
-// ---------- Reminders ----------
-let reminders = [
-  {id:1, text:'Email professor about extension', done:false},
-  {id:2, text:'Print lab report before 9am', done:false},
-];
-let reminderId = 3;
-function renderReminders(){
-  const list = document.getElementById('reminderList');
-  list.innerHTML='';
-  reminders.forEach(r=>{
-    const card = document.createElement('div');
-    card.className='card';
-    card.innerHTML = `
-      <div class="row" style="gap:10px;">
-        <div class="row" style="gap:10px;flex:1;">
-          <div class="checkcircle ${r.done?'done':''}" onclick="toggleReminder(${r.id})">${r.done?'&#10003;':''}</div>
-          <div class="task-title ${r.done?'done':''}" style="font-size:14px;">${r.text}</div>
-        </div>
-        <button class="del-x" onclick="removeReminder(${r.id})">&times;</button>
-      </div>`;
-    list.appendChild(card);
-  });
-}
-function toggleReminder(id){
-  reminders = reminders.map(r=> r.id===id ? {...r, done:!r.done} : r);
-  renderReminders();
-}
-function removeReminder(id){
-  reminders = reminders.filter(r=>r.id!==id);
-  renderReminders();
-}
-function addReminder(){
-  const input = document.getElementById('newReminderInput');
-  if(!input.value.trim()) return;
-  reminders.push({id:reminderId++, text:input.value.trim(), done:false});
-  input.value='';
-  renderReminders();
-}
-renderReminders();
 </script>
 </body>
 </html>
