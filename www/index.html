@@ -12,438 +12,394 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  body[data-theme="dark"]{
-    --page:#050505;
-    --phone-bg:#141414;
-    --card:#1C1C1D;
-    --card-2:#202021;
-    --line:#2C2C2C;
-    --text:#EDEAE1;
-    --muted:#8B887E;
-    --a1:#6EC9B0; --a1-dim:#1B2E29;
-    --a2:#E88AA0; --a2-dim:#301C21;
-    --a3:#8FBF6A; --a3-dim:#212B1A;
-    --a4:#E8C468; --a4-dim:#2E2717;
-    --danger:#E4805A; --danger-dim:#2E1E17;
-    --accent-btn-bg:var(--a1); --accent-btn-text:#0B0B0C;
-    --accent-strong:var(--a1);
-    --success:var(--a1);
-    --chat-user-bg:var(--a1-dim); --chat-user-text:var(--a1);
-    --radius-card:8px; --radius-tag:4px; --radius-check:3px;
-    --font-display:'Space Mono',monospace; --font-body:'IBM Plex Mono',monospace; --font-mono:'Space Mono',monospace;
-    --title-transform:uppercase; --title-tracking:1px; --title-weight:700; --title-size:19px;
-    --section-underline:1px solid var(--line);
-    --phone-border:8px solid #000;
-    --phone-shadow:0 20px 60px rgba(0,0,0,.5);
-    --date-scheme:dark;
-    --date-icon-filter:invert(1);
-  }
-  body[data-theme="light"]{
-    --page:#050505;
-    --phone-bg:#FAF6ED;
-    --card:#FFFFFF;
-    --card-2:#FFFFFF;
-    --line:#E7E0D0;
-    --text:#2B2B2B;
-    --muted:#7B7669;
-    --a1:#33456B; --a1-dim:#E7EBF2;
-    --a2:#8C2E15; --a2-dim:#FBE1D8;
-    --a3:#3D5A41; --a3-dim:#E4EDE4;
-    --a4:#8A5A16; --a4-dim:#FBEAD3;
-    --danger:#8C2E15; --danger-dim:#FBE1D8;
-    --accent-btn-bg:#1F2A44; --accent-btn-text:#FFFFFF;
-    --accent-strong:#1F2A44;
-    --success:#6B8F71;
-    --chat-user-bg:#1F2A44; --chat-user-text:#FFFFFF;
-    --radius-card:14px; --radius-tag:20px; --radius-check:50%;
-    --font-display:'Fraunces',serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
-    --title-transform:none; --title-tracking:.2px; --title-weight:600; --title-size:22px;
-    --section-underline:none;
-    --phone-border:8px solid #16203A;
-    --phone-shadow:0 20px 50px rgba(0,0,0,.25);
-    --date-scheme:light;
-    --date-icon-filter:none;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--page);font-family:var(--font-body);color:var(--text);display:flex;justify-content:center;padding:32px 12px;}
-  .phone{
-    width:390px;height:780px;background:var(--phone-bg);border-radius:36px;
-    border:var(--phone-border);box-shadow:var(--phone-shadow);
-    display:flex;flex-direction:column;overflow:hidden;position:relative;
-  }
-  @media (max-width:480px){
-    body{padding:0;min-height:100vh;}
-    .phone{
-      width:100vw;height:100vh;height:100dvh;border-radius:0;border:none;box-shadow:none;
-    }
-    .status{height:env(safe-area-inset-top,14px);}
-    .navbar{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}
-  }
-  .status{height:14px;flex-shrink:0;}
-  .settings-gear{
-    position:absolute;right:20px;top:22px;width:32px;height:32px;border-radius:50%;
-    background:var(--card);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;
-    cursor:pointer;font-size:15px;
-  }
-  .topbar{padding:26px 20px 14px;flex-shrink:0;position:relative;}
-  .topbar h1{
-    font-family:var(--font-display);font-weight:var(--title-weight);font-size:var(--title-size);margin:0;color:var(--text);letter-spacing:var(--title-tracking);text-transform:var(--title-transform);
-  }
-  .topbar p{margin:4px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.3px;}
-  .screen{flex:1;overflow-y:auto;padding:4px 20px 90px;}
-  .screen::-webkit-scrollbar{display:none;}
-  .hidden{display:none !important;}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:13px 15px;margin-bottom:10px;}
-  .card h3{margin:0 0 4px;font-size:13.5px;font-weight:500;color:var(--text);font-family:var(--font-body);}
-  .row{display:flex;align-items:center;justify-content:space-between;}
-  .muted{color:var(--muted);}
-  .small{font-size:11.5px;}
-  .tag{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:var(--radius-tag);letter-spacing:.3px;}
-  .tag-amber{background:var(--a4-dim);color:var(--a4);}
-  .tag-sage{background:var(--a3-dim);color:var(--a3);}
-  .tag-coral{background:var(--danger-dim);color:var(--danger);}
-
-  .section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;padding-bottom:5px;border-bottom:var(--section-underline);color:var(--muted);}
-  .section-label:first-child{margin-top:4px;}
-  body[data-theme="dark"] .section-label:nth-of-type(4n+1){color:var(--a1);}
-  body[data-theme="dark"] .section-label:nth-of-type(4n+2){color:var(--a2);}
-  body[data-theme="dark"] .section-label:nth-of-type(4n+3){color:var(--a3);}
-  body[data-theme="dark"] .section-label:nth-of-type(4n+4){color:var(--a4);}
-
-  .navbar{
-    position:absolute;bottom:0;left:0;right:0;height:74px;background:var(--card);
-    border-top:1px solid var(--line);display:flex;padding-bottom:12px;
-  }
-  .navbtn{
-    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    background:none;border:none;color:var(--muted);font-family:inherit;font-size:10px;cursor:pointer;padding:8px 0 0;
-  }
-  .navbtn svg{display:block;}
-  .navbtn.active{color:var(--text);}
-  .navbtn.active svg{color:var(--accent-strong);}
-
-  .fab-btn{background:var(--accent-btn-bg);color:var(--accent-btn-text);border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;font-family:var(--font-body);cursor:pointer;}
-  .fab-btn:active{transform:scale(.97);}
-  .ghost-btn{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:12px;font-family:var(--font-body);cursor:pointer;color:var(--text);}
-
-  input[type=text],input[type=number],input[type=date],select,textarea{
-    width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:var(--font-body);font-size:12.5px;background:var(--card-2);color:var(--text);
-  }
-  input::placeholder,textarea::placeholder{color:var(--muted);}
-  textarea{resize:none;}
-  select{appearance:none;}
-  input[type=date]{color-scheme:var(--date-scheme);}
-  input[type=date]::-webkit-calendar-picker-indicator{filter:var(--date-icon-filter);cursor:pointer;}
-
-  .checkcircle{width:18px;height:18px;border-radius:var(--radius-check);border:1.5px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-  .checkcircle.done{background:var(--success);border-color:var(--success);color:#fff;font-size:11px;}
-  .task-title.done{text-decoration:line-through;color:var(--muted);}
-
-  .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .toolcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:15px 13px;cursor:pointer;}
-  .toolcard i{font-size:20px;color:var(--accent-strong);}
-  .toolcard h3{margin:10px 0 2px;font-size:13px;font-weight:500;}
-  .toolcard p{margin:0;font-size:11px;color:var(--muted);}
-
-  .back-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;color:var(--muted);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;}
-
-  .gauge-wrap{display:flex;flex-direction:column;align-items:center;padding:12px 0 4px;}
-  .gauge-num{font-family:var(--font-mono);font-size:32px;font-weight:700;color:var(--accent-strong);}
-  .timer-num{font-family:var(--font-mono);font-size:50px;font-weight:700;color:var(--text);text-align:center;letter-spacing:1px;}
-
-  .chatbubble{max-width:80%;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:8px;line-height:1.5;}
-  .chat-user{background:var(--chat-user-bg);color:var(--chat-user-text);margin-left:auto;border:1px solid var(--line);}
-  .chat-ai{background:var(--card);border:1px solid var(--line);color:var(--text);}
-  .chat-input-row{position:absolute;bottom:14px;left:20px;right:20px;display:flex;gap:6px;background:var(--phone-bg);padding-top:6px;}
-
-  .course-row{display:flex;gap:6px;align-items:center;margin-bottom:8px;}
-  .course-row input[type=text]{flex:2;}
-  .course-row input[type=number]{flex:1;}
-  .course-row select{flex:1;}
-  .del-x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:4px;}
-
-  .switch{position:relative;width:44px;height:24px;flex-shrink:0;}
-  .switch input{opacity:0;width:0;height:0;}
-  .switch-track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.15s;cursor:pointer;}
-  .switch-track:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s;}
-  .switch input:checked + .switch-track{background:var(--accent-strong);}
-  .switch input:checked + .switch-track:before{transform:translateX(20px);}
-  .theme-option{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
-  .theme-option:not(:last-child){border-bottom:1px solid var(--line);}
-
-  .onboarding{
-    position:absolute;inset:0;z-index:50;background:var(--phone-bg);
-    display:flex;align-items:center;justify-content:center;padding:30px;
-  }
-  .onboarding-card{width:100%;text-align:center;}
-  .onboarding-card h2{font-family:var(--font-display);font-size:24px;margin:0 0 4px;color:var(--text);}
-  .onboarding-card input{text-align:center;margin-bottom:4px;}
+body[data-theme="dark"]{
+--page:#050505;
+--phone-bg:#141414;
+--card:#1C1C1D;
+--card-2:#202021;
+--line:#2C2C2C;
+--text:#EDEAE1;
+--muted:#8B887E;
+--a1:#6EC9B0; --a1-dim:#1B2E29;
+--a2:#E88AA0; --a2-dim:#301C21;
+--a3:#8FBF6A; --a3-dim:#212B1A;
+--a4:#E8C468; --a4-dim:#2E2717;
+--danger:#E4805A; --danger-dim:#2E1E17;
+--accent-btn-bg:var(--a1); --accent-btn-text:#0B0B0C;
+--accent-strong:var(--a1);
+--success:var(--a1);
+--chat-user-bg:var(--a1-dim); --chat-user-text:var(--a1);
+--radius-card:8px; --radius-tag:4px; --radius-check:3px;
+--font-display:'Space Mono',monospace; --font-body:'IBM Plex Mono',monospace; --font-mono:'Space Mono',monospace;
+--title-transform:uppercase; --title-tracking:1px; --title-weight:700; --title-size:19px;
+--section-underline:1px solid var(--line);
+--phone-border:8px solid #000;
+--phone-shadow:0 20px 60px rgba(0,0,0,.5);
+--date-scheme:dark;
+--date-icon-filter:invert(1);
+}
+body[data-theme="light"]{
+--page:#050505;
+--phone-bg:#FAF6ED;
+--card:#FFFFFF;
+--card-2:#FFFFFF;
+--line:#E7E0D0;
+--text:#2B2B2B;
+--muted:#7B7669;
+--a1:#33456B; --a1-dim:#E7EBF2;
+--a2:#8C2E15; --a2-dim:#FBE1D8;
+--a3:#3D5A41; --a3-dim:#E4EDE4;
+--a4:#8A5A16; --a4-dim:#FBEAD3;
+--danger:#8C2E15; --danger-dim:#FBE1D8;
+--accent-btn-bg:#1F2A44; --accent-btn-text:#FFFFFF;
+--accent-strong:#1F2A44;
+--success:#6B8F71;
+--chat-user-bg:#1F2A44; --chat-user-text:#FFFFFF;
+--radius-card:14px; --radius-tag:20px; --radius-check:50%;
+--font-display:'Fraunces',serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+--title-transform:none; --title-tracking:.2px; --title-weight:600; --title-size:22px;
+--section-underline:none;
+--phone-border:8px solid #16203A;
+--phone-shadow:0 20px 50px rgba(0,0,0,.25);
+--date-scheme:light;
+--date-icon-filter:none;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--page);font-family:var(--font-body);color:var(--text);display:flex;justify-content:center;padding:32px 12px;}
+.phone{
+width:390px;height:780px;background:var(--phone-bg);border-radius:36px;
+border:var(--phone-border);box-shadow:var(--phone-shadow);
+display:flex;flex-direction:column;overflow:hidden;position:relative;
+}
+@media (max-width:480px){
+body{padding:0;min-height:100vh;}
+.phone{
+width:100vw;height:100vh;height:100dvh;border-radius:0;border:none;box-shadow:none;
+}
+.status{height:env(safe-area-inset-top,14px);}
+.navbar{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}
+}
+.status{height:14px;flex-shrink:0;}
+.settings-gear{
+position:absolute;right:20px;top:22px;width:32px;height:32px;border-radius:50%;
+background:var(--card);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;
+cursor:pointer;font-size:15px;
+}
+.topbar{padding:26px 20px 14px;flex-shrink:0;position:relative;}
+.topbar h1{
+font-family:var(--font-display);font-weight:var(--title-weight);font-size:var(--title-size);margin:0;color:var(--text);letter-spacing:var(--title-tracking);text-transform:var(--title-transform);
+}
+.topbar p{margin:4px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.3px;}
+.screen{flex:1;overflow-y:auto;padding:4px 20px 90px;}
+.screen::-webkit-scrollbar{display:none;}
+.hidden{display:none !important;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:13px 15px;margin-bottom:10px;}
+.card h3{margin:0 0 4px;font-size:13.5px;font-weight:500;color:var(--text);font-family:var(--font-body);}
+.row{display:flex;align-items:center;justify-content:space-between;}
+.muted{color:var(--muted);}
+.small{font-size:11.5px;}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:var(--radius-tag);letter-spacing:.3px;}
+.tag-amber{background:var(--a4-dim);color:var(--a4);}
+.tag-sage{background:var(--a3-dim);color:var(--a3);}
+.tag-coral{background:var(--danger-dim);color:var(--danger);}
+.section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;padding-bottom:5px;border-bottom:var(--section-underline);color:var(--muted);}
+.section-label:first-child{margin-top:4px;}
+body[data-theme="dark"] .section-label:nth-of-type(4n+1){color:var(--a1);}
+body[data-theme="dark"] .section-label:nth-of-type(4n+2){color:var(--a2);}
+body[data-theme="dark"] .section-label:nth-of-type(4n+3){color:var(--a3);}
+body[data-theme="dark"] .section-label:nth-of-type(4n+4){color:var(--a4);}
+.navbar{
+position:absolute;bottom:0;left:0;right:0;height:74px;background:var(--card);
+border-top:1px solid var(--line);display:flex;padding-bottom:12px;
+}
+.navbtn{
+flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+background:none;border:none;color:var(--muted);font-family:inherit;font-size:10px;cursor:pointer;padding:8px 0 0;
+}
+.navbtn svg{display:block;}
+.navbtn.active{color:var(--text);}
+.navbtn.active svg{color:var(--accent-strong);}
+.fab-btn{background:var(--accent-btn-bg);color:var(--accent-btn-text);border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;font-family:var(--font-body);cursor:pointer;}
+.fab-btn:active{transform:scale(.97);}
+.ghost-btn{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:12px;font-family:var(--font-body);cursor:pointer;color:var(--text);}
+input[type=text],input[type=number],input[type=date],select,textarea{
+width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:var(--font-body);font-size:12.5px;background:var(--card-2);color:var(--text);
+}
+input::placeholder,textarea::placeholder{color:var(--muted);}
+textarea{resize:none;}
+select{appearance:none;}
+input[type=date]{color-scheme:var(--date-scheme);}
+input[type=date]::-webkit-calendar-picker-indicator{filter:var(--date-icon-filter);cursor:pointer;}
+.checkcircle{width:18px;height:18px;border-radius:var(--radius-check);border:1.5px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.checkcircle.done{background:var(--success);border-color:var(--success);color:#fff;font-size:11px;}
+.task-title.done{text-decoration:line-through;color:var(--muted);}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.toolcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:15px 13px;cursor:pointer;}
+.toolcard i{font-size:20px;color:var(--accent-strong);}
+.toolcard h3{margin:10px 0 2px;font-size:13px;font-weight:500;}
+.toolcard p{margin:0;font-size:11px;color:var(--muted);}
+.back-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;color:var(--muted);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;padding:12px 0 4px;}
+.gauge-num{font-family:var(--font-mono);font-size:32px;font-weight:700;color:var(--accent-strong);}
+.timer-num{font-family:var(--font-mono);font-size:50px;font-weight:700;color:var(--text);text-align:center;letter-spacing:1px;}
+.chatbubble{max-width:80%;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:8px;line-height:1.5;}
+.chat-user{background:var(--chat-user-bg);color:var(--chat-user-text);margin-left:auto;border:1px solid var(--line);}
+.chat-ai{background:var(--card);border:1px solid var(--line);color:var(--text);}
+.chat-input-row{position:absolute;bottom:14px;left:20px;right:20px;display:flex;gap:6px;background:var(--phone-bg);padding-top:6px;}
+.course-row{display:flex;gap:6px;align-items:center;margin-bottom:8px;}
+.course-row input[type=text]{flex:2;}
+.course-row input[type=number]{flex:1;}
+.course-row select{flex:1;}
+.del-x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:4px;}
+.switch{position:relative;width:44px;height:24px;flex-shrink:0;}
+.switch input{opacity:0;width:0;height:0;}
+.switch-track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.15s;cursor:pointer;}
+.switch-track:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s;}
+.switch input:checked + .switch-track{background:var(--accent-strong);}
+.switch input:checked + .switch-track:before{transform:translateX(20px);}
+.theme-option{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+.theme-option:not(:last-child){border-bottom:1px solid var(--line);}
+.onboarding{
+position:absolute;inset:0;z-index:50;background:var(--phone-bg);
+display:flex;align-items:center;justify-content:center;padding:30px;
+}
+.onboarding-card{width:100%;text-align:center;}
+.onboarding-card h2{font-family:var(--font-display);font-size:24px;margin:0 0 4px;color:var(--text);}
+.onboarding-card input{text-align:center;margin-bottom:4px;}
 </style>
 </head>
 <body data-theme="light">
-
 <div class="phone">
-  <div class="onboarding" id="onboarding">
-    <div class="onboarding-card">
-      <h2>Welcome</h2>
-      <p class="small muted" style="margin:0 0 16px;">What should we call you?</p>
-      <input type="text" id="onboardingName" placeholder="Your name" autofocus>
-      <button class="fab-btn" style="width:100%;margin-top:12px;" onclick="submitName()">Get started</button>
-    </div>
-  </div>
-  <div class="status"></div>
-  <div class="topbar">
-    <button class="settings-gear" onclick="openSettings()" aria-label="Settings"><span aria-hidden="true">&#9881;</span></button>
-    <h1 id="screenTitle">Good morning</h1>
-    <p id="screenSub"></p>
-  </div>
-
-  <div class="screen" id="screen-home">
-    <div class="section-label">Today</div>
-    <div id="homeToday"></div>
-
-    <div class="section-label">Due soon</div>
-    <div id="homeDue"></div>
-
-    <div class="section-label">Quick tools</div>
-    <div class="toolgrid">
-      <div class="toolcard" onclick="openTool('gpa')"><span aria-hidden="true">&#128202;</span><h3>GPA</h3><p><span id="homeGpa">0.00</span> current</p></div>
-      <div class="toolcard" onclick="openTool('timer')"><span aria-hidden="true">&#9201;</span><h3>Study timer</h3><p id="homeTimer">Start a session</p></div>
-    </div>
-  </div>
-
-  <div class="screen hidden" id="screen-schedule">
-    <div id="scheduleList"></div>
-    <div class="card">
-      <p class="small muted" id="scheduleFormLabel" style="margin:0 0 8px;font-weight:500;">Add a class</p>
-      <input type="text" id="classNameInput" placeholder="Class name" style="margin-bottom:6px;">
-      <div style="display:flex;gap:6px;margin-bottom:6px;">
-        <select id="classDayInput" style="flex:1;">
-          <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
-        </select>
-        <input type="text" id="classTimeInput" placeholder="9:00 AM" style="flex:1;">
-      </div>
-      <input type="text" id="classLocationInput" placeholder="Building, room" style="margin-bottom:8px;">
-      <div class="row">
-        <span class="small" id="cancelEditClass" onclick="cancelEditClass()" style="cursor:pointer;color:var(--muted);display:none;">Cancel</span>
-        <span></span>
-        <button class="fab-btn" id="classSubmitBtn" onclick="submitClass()">Add class</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="screen hidden" id="screen-tasks">
-    <div id="taskList"></div>
-    <div class="card">
-      <input type="text" id="newTaskInput" placeholder="Assignment title" style="margin-bottom:6px;">
-      <div style="display:flex;gap:6px;margin-bottom:8px;">
-        <input type="text" id="newTaskCourse" placeholder="Course (optional)" style="flex:1;">
-        <input type="date" id="newTaskDue" style="flex:1;">
-      </div>
-      <button class="fab-btn" style="width:100%;" onclick="addTask()">Add assignment</button>
-    </div>
-  </div>
-
-  <div class="screen hidden" id="screen-notes">
-    <div class="row" style="margin-bottom:8px;">
-      <span></span>
-      <span class="small" onclick="openArchive()" style="cursor:pointer;color:var(--accent-strong);font-weight:500;">View archived (<span id="archiveCount">0</span>)</span>
-    </div>
-    <div id="noteList"></div>
-    <div class="card">
-      <input type="text" id="newNoteTitle" placeholder="Note title" style="margin-bottom:6px;">
-      <textarea id="newNoteBody" rows="3" placeholder="Write a quick note..."></textarea>
-      <div style="margin-top:8px;text-align:right;"><button class="fab-btn" onclick="addNote()">Save note</button></div>
-    </div>
-  </div>
-
-  <div class="screen hidden" id="screen-archive">
-    <div class="back-row" onclick="switchTab('notes')">&#8592; Notes</div>
-    <div id="archiveList"></div>
-  </div>
-
-  <div class="screen hidden" id="screen-tools">
-    <div class="toolgrid">
-      <div class="toolcard" onclick="openTool('gpa')"><span aria-hidden="true">&#128202;</span><h3>GPA calculator</h3><p>Track your average</p></div>
-      <div class="toolcard" onclick="openTool('timer')"><span aria-hidden="true">&#9201;</span><h3>Study timer</h3><p>Focus sessions</p></div>
-      <div class="toolcard" onclick="openTool('reminders')"><span aria-hidden="true">&#128276;</span><h3>Reminders</h3><p>Never miss a deadline</p></div>
-    </div>
-  </div>
-
-  <div class="screen hidden" id="screen-gpa">
-    <div class="back-row" onclick="openTool('tools')"><span aria-hidden="true">&#8592;</span> Tools</div>
-    <div class="card gauge-wrap">
-      <p class="small muted" style="margin:0 0 4px;">Current GPA</p>
-      <div class="gauge-num" id="gpaResult">0.00</div>
-    </div>
-    <div id="courseRows"></div>
-    <button class="ghost-btn" onclick="addCourseRow()" style="width:100%;margin-bottom:10px;">+ Add course</button>
-  </div>
-
-  <div class="screen hidden" id="screen-timer">
-    <div class="back-row" onclick="openTool('tools')"><span aria-hidden="true">&#8592;</span> Tools</div>
-    <div class="card" style="padding:26px 16px;">
-      <p class="small muted" style="text-align:center;margin:0 0 8px;" id="timerLabel">Focus session</p>
-      <div class="timer-num" id="timerDisplay">25:00</div>
-      <div style="display:flex;gap:8px;justify-content:center;margin-top:18px;">
-        <button class="ghost-btn" onclick="setTimer(25)">25 min</button>
-        <button class="ghost-btn" onclick="setTimer(15)">15 min</button>
-        <button class="ghost-btn" onclick="setTimer(5)">5 min</button>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
-        <button class="fab-btn" id="timerToggle" onclick="toggleTimer()">Start</button>
-        <button class="ghost-btn" onclick="resetTimer()">Reset</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="screen hidden" id="screen-reminders">
-    <div class="back-row" onclick="openTool('tools')"><span aria-hidden="true">&#8592;</span> Tools</div>
-    <div id="reminderList"></div>
-    <div class="card" style="display:flex;gap:6px;">
-      <input type="text" id="newReminderInput" placeholder="Remind me to...">
-      <button class="fab-btn" onclick="addReminder()">Add</button>
-    </div>
-  </div>
-
-  <div class="screen hidden" id="screen-settings">
-    <div class="back-row" onclick="closeSettings()"><span aria-hidden="true">&#8592;</span> Back</div>
-    <div class="section-label">Appearance</div>
-    <div class="card">
-      <div class="theme-option">
-        <div>
-          <h3 style="margin:0;">Dark mode</h3>
-          <p class="small muted" style="margin:2px 0 0;">Terminal-cozy, low light</p>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="themeToggle" onchange="setTheme(this.checked ? 'dark' : 'light')">
-          <span class="switch-track"></span>
-        </label>
-      </div>
-    </div>
-
-    <div class="section-label">Account</div>
-    <div class="card">
-      <p class="small" id="settingsName" style="margin:0 0 4px;font-weight:500;">Student</p>
-    </div>
-
-    <div class="section-label">About</div>
-    <div class="card">
-      <p class="small muted" style="margin:0;">Campus Companion, prototype v0.1</p>
-    </div>
-  </div>
-
-  <div class="navbar">
-    <button class="navbtn active" data-tab="home" onclick="switchTab('home')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
-      Home
-    </button>
-    <button class="navbtn" data-tab="schedule" onclick="switchTab('schedule')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
-      Schedule
-    </button>
-    <button class="navbtn" data-tab="tasks" onclick="switchTab('tasks')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l2.5 2.5L16 9"/></svg>
-      Tasks
-    </button>
-    <button class="navbtn" data-tab="notes" onclick="switchTab('notes')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
-      Notes
-    </button>
-    <button class="navbtn" data-tab="tools" onclick="switchTab('tools')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
-      Tools
-    </button>
-  </div>
+<div class="onboarding" id="onboarding">
+<div class="onboarding-card">
+<h2>Welcome</h2>
+<p class="small muted" style="margin:0 0 16px;">What should we call you?</p>
+<input type="text" id="onboardingName" placeholder="Your name" autofocus>
+<button class="fab-btn" style="width:100%;margin-top:12px;" onclick="submitName()">Get started</button>
 </div>
-
+</div>
+<div class="status"></div>
+<div class="topbar">
+<button class="settings-gear" onclick="openSettings()" aria-label="Settings"><span aria-hidden="true">&#9881;</span></button>
+<h1 id="screenTitle">Good morning</h1>
+<p id="screenSub"></p>
+</div>
+<div class="screen" id="screen-home">
+<div class="section-label">Today</div>
+<div id="homeToday"></div>
+<div class="section-label">Due soon</div>
+<div id="homeDue"></div>
+<div class="section-label">Quick tools</div>
+<div class="toolgrid">
+<div class="toolcard" onclick="openTool('gpa')"><span aria-hidden="true">&#128202;</span><h3>GPA</h3><p><span id="homeGpa">0.00</span> current</p></div>
+<div class="toolcard" onclick="openTool('timer')"><span aria-hidden="true">&#9201;</span><h3>Study timer</h3><p id="homeTimer">Start a session</p></div>
+</div>
+</div>
+<div class="screen hidden" id="screen-schedule">
+<div id="scheduleList"></div>
+<div class="card">
+<p class="small muted" id="scheduleFormLabel" style="margin:0 0 8px;font-weight:500;">Add a class</p>
+<input type="text" id="classNameInput" placeholder="Class name" style="margin-bottom:6px;">
+<div style="display:flex;gap:6px;margin-bottom:6px;">
+<select id="classDayInput" style="flex:1;">
+<option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
+</select>
+<input type="text" id="classTimeInput" placeholder="9:00 AM" style="flex:1;">
+</div>
+<input type="text" id="classLocationInput" placeholder="Building, room" style="margin-bottom:8px;">
+<div class="row">
+<span class="small" id="cancelEditClass" onclick="cancelEditClass()" style="cursor:pointer;color:var(--muted);display:none;">Cancel</span>
+<span></span>
+<button class="fab-btn" id="classSubmitBtn" onclick="submitClass()">Add class</button>
+</div>
+</div>
+</div>
+<div class="screen hidden" id="screen-tasks">
+<div id="taskList"></div>
+<div class="card">
+<input type="text" id="newTaskInput" placeholder="Assignment title" style="margin-bottom:6px;">
+<div style="display:flex;gap:6px;margin-bottom:8px;">
+<input type="text" id="newTaskCourse" placeholder="Course (optional)" style="flex:1;">
+<input type="date" id="newTaskDue" style="flex:1;">
+</div>
+<button class="fab-btn" style="width:100%;" onclick="addTask()">Add assignment</button>
+</div>
+</div>
+<div class="screen hidden" id="screen-notes">
+<div class="row" style="margin-bottom:8px;">
+<span></span>
+<span class="small" onclick="openArchive()" style="cursor:pointer;color:var(--accent-strong);font-weight:500;">View archived (<span id="archiveCount">0</span>)</span>
+</div>
+<div id="noteList"></div>
+<div class="card">
+<input type="text" id="newNoteTitle" placeholder="Note title" style="margin-bottom:6px;">
+<textarea id="newNoteBody" rows="3" placeholder="Write a quick note..."></textarea>
+<div style="margin-top:8px;text-align:right;"><button class="fab-btn" onclick="addNote()">Save note</button></div>
+</div>
+</div>
+<div class="screen hidden" id="screen-archive">
+<div class="back-row" onclick="switchTab('notes')">&#8592; Notes</div>
+<div id="archiveList"></div>
+</div>
+<div class="screen hidden" id="screen-tools">
+<div class="toolgrid">
+<div class="toolcard" onclick="openTool('gpa')"><span aria-hidden="true">&#128202;</span><h3>GPA calculator</h3><p>Track your average</p></div>
+<div class="toolcard" onclick="openTool('timer')"><span aria-hidden="true">&#9201;</span><h3>Study timer</h3><p>Focus sessions</p></div>
+<div class="toolcard" onclick="openTool('reminders')"><span aria-hidden="true">&#128276;</span><h3>Reminders</h3><p>Never miss a deadline</p></div>
+</div>
+</div>
+<div class="screen hidden" id="screen-gpa">
+<div class="back-row" onclick="openTool('tools')"><span aria-hidden="true">&#8592;</span> Tools</div>
+<div class="card gauge-wrap">
+<p class="small muted" style="margin:0 0 4px;">Current GPA</p>
+<div class="gauge-num" id="gpaResult">0.00</div>
+</div>
+<div id="courseRows"></div>
+<button class="ghost-btn" onclick="addCourseRow()" style="width:100%;margin-bottom:10px;">+ Add course</button>
+</div>
+<div class="screen hidden" id="screen-timer">
+<div class="back-row" onclick="openTool('tools')"><span aria-hidden="true">&#8592;</span> Tools</div>
+<div class="card" style="padding:26px 16px;">
+<p class="small muted" style="text-align:center;margin:0 0 8px;" id="timerLabel">Focus session</p>
+<div class="timer-num" id="timerDisplay">25:00</div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:18px;">
+<button class="ghost-btn" onclick="setTimer(25)">25 min</button>
+<button class="ghost-btn" onclick="setTimer(15)">15 min</button>
+<button class="ghost-btn" onclick="setTimer(5)">5 min</button>
+</div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+<button class="fab-btn" id="timerToggle" onclick="toggleTimer()">Start</button>
+<button class="ghost-btn" onclick="resetTimer()">Reset</button>
+</div>
+</div>
+</div>
+<div class="screen hidden" id="screen-reminders">
+<div class="back-row" onclick="openTool('tools')"><span aria-hidden="true">&#8592;</span> Tools</div>
+<div id="reminderList"></div>
+<div class="card" style="display:flex;gap:6px;">
+<input type="text" id="newReminderInput" placeholder="Remind me to...">
+<button class="fab-btn" onclick="addReminder()">Add</button>
+</div>
+</div>
+<div class="screen hidden" id="screen-settings">
+<div class="back-row" onclick="closeSettings()"><span aria-hidden="true">&#8592;</span> Back</div>
+<div class="section-label">Appearance</div>
+<div class="card">
+<div class="theme-option">
+<div>
+<h3 style="margin:0;">Dark mode</h3>
+<p class="small muted" style="margin:2px 0 0;">Terminal-cozy, low light</p>
+</div>
+<label class="switch">
+<input type="checkbox" id="themeToggle" onchange="setTheme(this.checked ? 'dark' : 'light')">
+<span class="switch-track"></span>
+</label>
+</div>
+</div>
+<div class="section-label">Account</div>
+<div class="card">
+<p class="small" id="settingsName" style="margin:0 0 4px;font-weight:500;">Student</p>
+</div>
+<div class="section-label">About</div>
+<div class="card">
+<p class="small muted" style="margin:0;">Campus Companion, prototype v0.1</p>
+</div>
+</div>
+<div class="navbar">
+<button class="navbtn active" data-tab="home" onclick="switchTab('home')">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+Home
+</button>
+<button class="navbtn" data-tab="schedule" onclick="switchTab('schedule')">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+Schedule
+</button>
+<button class="navbtn" data-tab="tasks" onclick="switchTab('tasks')">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+Tasks
+</button>
+<button class="navbtn" data-tab="notes" onclick="switchTab('notes')">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+Notes
+</button>
+<button class="navbtn" data-tab="tools" onclick="switchTab('tools')">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+Tools
+</button>
+</div>
+</div>
 <script>
-// ---------- STORAGE HELPERS ----------
-function saveData(){
-  localStorage.setItem('cc_data', JSON.stringify({
-    userName, classes, classId, tasks, taskId,
-    notes, noteId, courses, courseId, reminders, reminderId,
-    theme: document.body.getAttribute('data-theme')
-  }));
-}
-function loadData(){
-  const raw = localStorage.getItem('cc_data');
-  if(!raw) return null;
-  try { return JSON.parse(raw); } catch(e){ return null; }
-}
-
 const titles = {
-  home:['Good morning','Thursday, July 10 · 2 classes today'],
-  schedule:['Your schedule',''],
-  tasks:['Assignments','Stay on top of deadlines'],
-  notes:['Class notes','Organized by you'],
-  tools:['Tools','GPA, timer, reminders and more'],
-  gpa:['GPA calculator','Add courses to see your average'],
-  timer:['Study timer','Pick a focus block and go'],
-  reminders:['Reminders','Quick nudges, no calendar needed']
+home:['Good morning','Thursday, July 10 · 2 classes today'],
+schedule:['Your schedule',''],
+tasks:['Assignments','Stay on top of deadlines'],
+notes:['Class notes','Organized by you'],
+tools:['Tools','GPA, timer, reminders and more'],
+gpa:['GPA calculator','Add courses to see your average'],
+timer:['Study timer','Pick a focus block and go'],
+reminders:['Reminders','Quick nudges, no calendar needed']
 };
 let userName = '';
 function setHeader(key){
-  const title = key === 'home' && userName ? titles[key][0] + ', ' + userName : titles[key][0];
-  document.getElementById('screenTitle').textContent = title;
-  if(key === 'home'){
-    document.getElementById('screenSub').textContent = homeSubtitle();
-  } else if(key === 'schedule'){
-    document.getElementById('screenSub').textContent = '';
-  } else {
-    document.getElementById('screenSub').textContent = titles[key][1];
-  }
+const title = key === 'home' && userName ? titles[key][0] + ', ' + userName : titles[key][0];
+document.getElementById('screenTitle').textContent = title;
+if(key === 'home'){
+document.getElementById('screenSub').textContent = homeSubtitle();
+} else if(key === 'schedule'){
+document.getElementById('screenSub').textContent = '';
+} else {
+document.getElementById('screenSub').textContent = titles[key][1];
+}
 }
 function homeSubtitle(){
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'});
-  const todayName = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][now.getDay()];
-  const count = classes.filter(c=>c.day===todayName).length;
-  const classWord = count === 1 ? 'class' : 'classes';
-  return dateStr + ' · ' + count + ' ' + classWord + ' today';
+const now = new Date();
+const dateStr = now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'});
+const todayName = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][now.getDay()];
+const count = classes.filter(c=>c.day===todayName).length;
+const classWord = count === 1 ? 'class' : 'classes';
+return dateStr + ' · ' + count + ' ' + classWord + ' today';
 }
 function submitName(){
-  const input = document.getElementById('onboardingName');
-  const value = input.value.trim();
-  userName = value || 'Student';
-  document.getElementById('onboarding').classList.add('hidden');
-  document.getElementById('settingsName').textContent = userName;
-  setHeader('home');
-  saveData();
+const input = document.getElementById('onboardingName');
+const value = input.value.trim();
+userName = value || 'Student';
+document.getElementById('onboarding').classList.add('hidden');
+document.getElementById('settingsName').textContent = userName;
+setHeader('home');
 }
 document.getElementById('onboardingName').addEventListener('keydown', e=>{
-  if(e.key==='Enter') submitName();
+if(e.key==='Enter') submitName();
 });
 function switchTab(tab){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
-  document.getElementById('screen-'+tab).classList.remove('hidden');
-  document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
-  const btn = document.querySelector('.navbtn[data-tab="'+tab+'"]');
-  if(btn) btn.classList.add('active');
-  setHeader(tab);
+document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+document.getElementById('screen-'+tab).classList.remove('hidden');
+document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+const btn = document.querySelector('.navbtn[data-tab="'+tab+'"]');
+if(btn) btn.classList.add('active');
+setHeader(tab);
 }
 let lastTab = 'home';
 function openSettings(){
-  lastTab = document.querySelector('.navbtn.active') ? document.querySelector('.navbtn.active').dataset.tab : 'home';
-  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
-  document.getElementById('screen-settings').classList.remove('hidden');
-  document.getElementById('screenTitle').textContent = 'Settings';
-  document.getElementById('screenSub').textContent = 'Appearance, account, about';
+lastTab = document.querySelector('.navbtn.active') ? document.querySelector('.navbtn.active').dataset.tab : 'home';
+document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+document.getElementById('screen-settings').classList.remove('hidden');
+document.getElementById('screenTitle').textContent = 'Settings';
+document.getElementById('screenSub').textContent = 'Appearance, account, about';
 }
-function closeSettings(){ switchTab(lastTab); }
+function closeSettings(){
+switchTab(lastTab);
+}
 function setTheme(theme){
-  document.body.setAttribute('data-theme', theme);
-  document.getElementById('themeToggle').checked = theme === 'dark';
-  saveData();
+document.body.setAttribute('data-theme', theme);
+document.getElementById('themeToggle').checked = theme === 'dark';
 }
 function openTool(tool){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
-  document.getElementById('screen-'+tool).classList.remove('hidden');
-  document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
-  const btn = document.querySelector('.navbtn[data-tab="tools"]');
-  if(btn) btn.classList.add('active');
-  setHeader(tool);
+document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+document.getElementById('screen-'+tool).classList.remove('hidden');
+document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+const btn = document.querySelector('.navbtn[data-tab="tools"]');
+if(btn) btn.classList.add('active');
+setHeader(tool);
 }
 // ---------- Schedule ----------
 const dayOrder = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
@@ -451,142 +407,397 @@ let classes = [];
 let classId = 1;
 let editingClassId = null;
 function renderSchedule(){
-  const list = document.getElementById('scheduleList');
-  list.innerHTML = '';
-  dayOrder.forEach(day=>{
-    const dayClasses = classes.filter(c=>c.day===day);
-    if(dayClasses.length===0) return;
-    const label = document.createElement('div');
-    label.className = 'section-label';
-    label.textContent = day;
-    list.appendChild(label);
-    dayClasses.forEach(c=>{
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div class="row">
-          <h3>${c.name}</h3>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="tag tag-amber">${c.time}</span>
-            <button class="del-x" onclick="startEditClass(${c.id})" aria-label="Edit">&#9998;</button>
-            <button class="del-x" onclick="deleteClass(${c.id})" aria-label="Delete">&times;</button>
-          </div>
-        </div>
-        <p class="small muted" style="margin:0;">${c.location}</p>`;
-      list.appendChild(card);
-    });
-  });
-  if(classes.length===0){
-    list.innerHTML = '<p class="small muted" style="text-align:center;margin-top:20px;">No classes yet. Add your first one below.</p>';
-  }
-  renderHomeToday();
-  const sub = document.getElementById('screenSub');
-  if(sub && !document.getElementById('screen-home').classList.contains('hidden')){
-    sub.textContent = homeSubtitle();
-  }
+const list = document.getElementById('scheduleList');
+list.innerHTML = '';
+dayOrder.forEach(day=>{
+const dayClasses = classes.filter(c=>c.day===day);
+if(dayClasses.length===0) return;
+const label = document.createElement('div');
+label.className = 'section-label';
+label.textContent = day;
+list.appendChild(label);
+dayClasses.forEach(c=>{
+const card = document.createElement('div');
+card.className = 'card';
+card.innerHTML = `
+<div class="row">
+<h3>${c.name}</h3>
+<div style="display:flex;align-items:center;gap:8px;">
+<span class="tag tag-amber">${c.time}</span>
+<button class="del-x" onclick="startEditClass(${c.id})" aria-label="Edit">&#9998;</button>
+<button class="del-x" onclick="deleteClass(${c.id})" aria-label="Delete">&times;</button>
+</div>
+</div>
+<p class="small muted" style="margin:0;">${c.location}</p>`;
+list.appendChild(card);
+});
+});
+if(classes.length===0){
+list.innerHTML = '<p class="small muted" style="text-align:center;margin-top:20px;">No classes yet. Add your first one below.</p>';
+}
+renderHomeToday();
+const sub = document.getElementById('screenSub');
+if(sub && !document.getElementById('screen-home').classList.contains('hidden')){
+sub.textContent = homeSubtitle();
+}
 }
 function renderHomeToday(){
-  const list = document.getElementById('homeToday');
-  if(!list) return;
-  const todayName = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
-  const todays = classes.filter(c=>c.day===todayName);
-  if(todays.length===0){
-    list.innerHTML = '<p class="small muted" style="margin:0 0 4px;">No classes scheduled today.</p>';
-    return;
-  }
-  list.innerHTML = todays.map(c=>`
-    <div class="card">
-      <div class="row"><h3>${c.name}</h3><span class="tag tag-amber">${c.time}</span></div>
-      <p class="small muted" style="margin:0;">${c.location}</p>
-    </div>`).join('');
+const list = document.getElementById('homeToday');
+if(!list) return;
+const todayName = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+const todays = classes.filter(c=>c.day===todayName);
+if(todays.length===0){
+list.innerHTML = '<p class="small muted" style="margin:0 0 4px;">No classes scheduled today.</p>';
+return;
+}
+list.innerHTML = todays.map(c=>`
+<div class="card">
+<div class="row"><h3>${c.name}</h3><span class="tag tag-amber">${c.time}</span></div>
+<p class="small muted" style="margin:0;">${c.location}</p>
+</div>`).join('');
 }
 function submitClass(){
-  const name = document.getElementById('classNameInput').value.trim();
-  const day = document.getElementById('classDayInput').value;
-  const time = document.getElementById('classTimeInput').value.trim();
-  const location = document.getElementById('classLocationInput').value.trim();
-  if(!name) return;
-  if(editingClassId){
-    classes = classes.map(c=> c.id===editingClassId ? {...c, name, day, time, location} : c);
-    cancelEditClass();
-  } else {
-    classes.push({id:classId++, name, day, time, location});
-  }
-  document.getElementById('classNameInput').value='';
-  document.getElementById('classTimeInput').value='';
-  document.getElementById('classLocationInput').value='';
-  renderSchedule();
-  saveData();
+const name = document.getElementById('classNameInput').value.trim();
+const day = document.getElementById('classDayInput').value;
+const time = document.getElementById('classTimeInput').value.trim();
+const location = document.getElementById('classLocationInput').value.trim();
+if(!name) return;
+if(editingClassId){
+classes = classes.map(c=> c.id===editingClassId ? {...c, name, day, time, location} : c);
+cancelEditClass();
+} else {
+classes.push({id:classId++, name, day, time, location});
+}
+document.getElementById('classNameInput').value='';
+document.getElementById('classTimeInput').value='';
+document.getElementById('classLocationInput').value='';
+renderSchedule();
 }
 function startEditClass(id){
-  const c = classes.find(c=>c.id===id);
-  if(!c) return;
-  editingClassId = id;
-  document.getElementById('classNameInput').value = c.name;
-  document.getElementById('classDayInput').value = c.day;
-  document.getElementById('classTimeInput').value = c.time;
-  document.getElementById('classLocationInput').value = c.location;
-  document.getElementById('scheduleFormLabel').textContent = 'Edit class';
-  document.getElementById('classSubmitBtn').textContent = 'Save changes';
-  document.getElementById('cancelEditClass').style.display = 'inline';
+const c = classes.find(c=>c.id===id);
+if(!c) return;
+editingClassId = id;
+document.getElementById('classNameInput').value = c.name;
+document.getElementById('classDayInput').value = c.day;
+document.getElementById('classTimeInput').value = c.time;
+document.getElementById('classLocationInput').value = c.location;
+document.getElementById('scheduleFormLabel').textContent = 'Edit class';
+document.getElementById('classSubmitBtn').textContent = 'Save changes';
+document.getElementById('cancelEditClass').style.display = 'inline';
 }
 function cancelEditClass(){
-  editingClassId = null;
-  document.getElementById('classNameInput').value='';
-  document.getElementById('classTimeInput').value='';
-  document.getElementById('classLocationInput').value='';
-  document.getElementById('scheduleFormLabel').textContent = 'Add a class';
-  document.getElementById('classSubmitBtn').textContent = 'Add class';
-  document.getElementById('cancelEditClass').style.display = 'none';
+editingClassId = null;
+document.getElementById('classNameInput').value='';
+document.getElementById('classTimeInput').value='';
+document.getElementById('classLocationInput').value='';
+document.getElementById('scheduleFormLabel').textContent = 'Add a class';
+document.getElementById('classSubmitBtn').textContent = 'Add class';
+document.getElementById('cancelEditClass').style.display = 'none';
 }
 function deleteClass(id){
-  classes = classes.filter(c=>c.id!==id);
-  if(editingClassId===id) cancelEditClass();
-  renderSchedule();
-  saveData();
+classes = classes.filter(c=>c.id!==id);
+if(editingClassId===id) cancelEditClass();
+renderSchedule();
 }
+renderSchedule();
 // ---------- Tasks ----------
 let tasks = [];
 let taskId = 1;
 function renderTasks(){
-  const list = document.getElementById('taskList');
-  list.innerHTML = '';
-  if(tasks.length===0){
-    list.innerHTML = '<p class="small muted" style="text-align:center;margin-top:12px;">No assignments yet. Add one below.</p>';
-  }
-  tasks.forEach(t=>{
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="row" style="gap:10px;">
-        <div class="row" style="gap:10px;flex:1;">
-          <div class="checkcircle ${t.done?'done':''}" onclick="toggleTask(${t.id})">${t.done?'&#10003;':''}</div>
-          <div>
-            <div class="task-title ${t.done?'done':''}" style="font-size:14px;font-weight:500;">${t.title}</div>
-            <div class="small muted">${t.course}</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span class="tag ${t.done?'tag-sage':'tag-coral'}">${t.done?'Done':t.due}</span>
-          <button class="del-x" onclick="removeTask(${t.id})" aria-label="Delete">&times;</button>
-        </div>
-      </div>`;
-    list.appendChild(card);
-  });
-  renderHomeDue();
+const list = document.getElementById('taskList');
+list.innerHTML = '';
+if(tasks.length===0){
+list.innerHTML = '<p class="small muted" style="text-align:center;margin-top:12px;">No assignments yet. Add one below.</p>';
+}
+tasks.forEach(t=>{
+const card = document.createElement('div');
+card.className = 'card';
+card.innerHTML = `
+<div class="row" style="gap:10px;">
+<div class="row" style="gap:10px;flex:1;">
+<div class="checkcircle ${t.done?'done':''}" onclick="toggleTask(${t.id})">${t.done?'&#10003;':''}</div>
+<div>
+<div class="task-title ${t.done?'done':''}" style="font-size:14px;font-weight:500;">${t.title}</div>
+<div class="small muted">${t.course}</div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;">
+<span class="tag ${t.done?'tag-sage':'tag-coral'}">${t.done?'Done':t.due}</span>
+<button class="del-x" onclick="removeTask(${t.id})" aria-label="Delete">&times;</button>
+</div>
+</div>`;
+list.appendChild(card);
+});
+renderHomeDue();
 }
 function renderHomeDue(){
-  const list = document.getElementById('homeDue');
-  if(!list) return;
-  const upcoming = tasks.filter(t=>!t.done).slice(0,3);
-  if(upcoming.length===0){
-    list.innerHTML = '<p class="small muted" style="margin:0 0 4px;">Nothing due right now.</p>';
-    return;
-  }
-  list.innerHTML = upcoming.map(t=>`
-    <div class="card">
-      <div class="row"><h3>${t.title}</h3><span class="tag tag-coral">${t.due}</span></div>
-      <p class="small muted" style="margin:0;">${t.course}</p>
+const list = document.getElementById('homeDue');
+if(!list) return;
+const upcoming = tasks.filter(t=>!t.done).slice(0,3);
+if(upcoming.length===0){
+list.innerHTML = '<p class="small muted" style="margin:0 0 4px;">Nothing due right now.</p>';
+return;
+}
+list.innerHTML = upcoming.map(t=>`
+<div class="card">
+<div class="row"><h3>${t.title}</h3><span class="tag tag-coral">${t.due}</span></div>
+<p class="small muted" style="margin:0;">${t.course}</p>
+</div>`).join('');
+}
+function toggleTask(id){
+tasks = tasks.map(t=> t.id===id ? {...t, done:!t.done} : t);
+renderTasks();
+}
+function removeTask(id){
+tasks = tasks.filter(t=>t.id!==id);
+renderTasks();
+}
+function formatDueDate(dateStr){
+if(!dateStr) return 'No date';
+const [y,m,d] = dateStr.split('-').map(Number);
+const date = new Date(y, m-1, d);
+return date.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+}
+function addTask(){
+const input = document.getElementById('newTaskInput');
+const courseInput = document.getElementById('newTaskCourse');
+const dueInput = document.getElementById('newTaskDue');
+if(!input.value.trim()) return;
+tasks.push({
+id:taskId++,
+title:input.value.trim(),
+course: courseInput.value.trim() || 'General',
+due: formatDueDate(dueInput.value),
+done:false
+});
+input.value=''; courseInput.value=''; dueInput.value='';
+renderTasks();
+}
+renderTasks();
+// ---------- Notes ----------
+let notes = [];
+let noteId = 1;
+function renderNotes(){
+const list = document.getElementById('noteList');
+list.innerHTML = '';
+const active = notes.filter(n=>!n.archived);
+if(active.length===0){
+list.innerHTML = '<p class="small muted" style="text-align:center;margin-top:12px;">No notes yet. Add one below.</p>';
+}
+active.forEach(n=>{
+const card = document.createElement('div');
+card.className = 'card';
+card.innerHTML = `
+<div class="row"><h3>${n.title}</h3><span class="small muted">${n.date}</span></div>
+<p class="small" style="margin:2px 0 6px;color:var(--accent-strong);font-weight:500;">${n.course}</p>
+<p class="small muted" style="margin:0 0 8px;">${n.body}</p>
+<div style="text-align:right;">
+<button class="ghost-btn" onclick="archiveNote(${n.id})" style="font-size:11px;padding:5px 10px;">Archive</button>
+</div>`;
+list.appendChild(card);
+});
+const countEl = document.getElementById('archiveCount');
+if(countEl) countEl.textContent = notes.filter(n=>n.archived).length;
+}
+function addNote(){
+const title = document.getElementById('newNoteTitle');
+const body = document.getElementById('newNoteBody');
+if(!title.value.trim()) return;
+notes.unshift({id:noteId++, title:title.value.trim(), course:'General', body:body.value.trim()||'—', date:'Today', archived:false});
+title.value=''; body.value='';
+renderNotes();
+}
+function archiveNote(id){
+notes = notes.map(n=> n.id===id ? {...n, archived:true} : n);
+renderNotes();
+renderArchive();
+}
+function unarchiveNote(id){
+notes = notes.map(n=> n.id===id ? {...n, archived:false} : n);
+renderArchive();
+renderNotes();
+}
+function deleteArchivedNote(id){
+notes = notes.filter(n=>n.id!==id);
+renderArchive();
+renderNotes();
+}
+function renderArchive(){
+const list = document.getElementById('archiveList');
+if(!list) return;
+const archived = notes.filter(n=>n.archived);
+list.innerHTML = '';
+if(archived.length===0){
+list.innerHTML = '<p class="small muted" style="text-align:center;margin-top:20px;">No archived notes yet.</p>';
+return;
+}
+archived.forEach(n=>{
+const card = document.createElement('div');
+card.className = 'card';
+card.innerHTML = `
+<div class="row"><h3>${n.title}</h3><span class="small muted">${n.date}</span></div>
+<p class="small" style="margin:2px 0 6px;color:var(--accent-strong);font-weight:500;">${n.course}</p>
+<p class="small muted" style="margin:0 0 8px;">${n.body}</p>
+<div class="row">
+<button class="ghost-btn" onclick="unarchiveNote(${n.id})" style="font-size:11px;padding:5px 10px;">Restore</button>
+<button class="del-x" onclick="deleteArchivedNote(${n.id})" aria-label="Delete">&times;</button>
+</div>`;
+list.appendChild(card);
+});
+}
+function openArchive(){
+document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+document.getElementById('screen-archive').classList.remove('hidden');
+document.getElementById('screenTitle').textContent = 'Archived notes';
+document.getElementById('screenSub').textContent = 'Old notes, kept out of the way';
+renderArchive();
+}
+renderNotes();
+// ---------- GPA ----------
+const gradePoints = {'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D':1,'F':0};
+let courses = [];
+let courseId = 1;
+function renderCourses(){
+const wrap = document.getElementById('courseRows');
+wrap.innerHTML = '';
+if(courses.length===0){
+wrap.innerHTML = '<p class="small muted" style="text-align:center;margin:8px 0 14px;">No courses yet. Add one below.</p>';
+}
+courses.forEach(c=>{
+const row = document.createElement('div');
+row.className = 'course-row';
+const options = Object.keys(gradePoints).map(g=`<option value="${g}" ${g===c.grade?'selected':''}>${g}</option>`).join('');
+row.innerHTML = `
+<input type="text" value="${c.name}" onchange="updateCourse(${c.id},'name',this.value)">
+<input type="number" value="${c.credits}" min="1" max="6" onchange="updateCourse(${c.id},'credits',this.value)">
+<select onchange="updateCourse(${c.id},'grade',this.value)">${options}</select>
+<button class="del-x" onclick="removeCourse(${c.id})">&times;</button>`;
+wrap.appendChild(row);
+});
+computeGPA();
+}
+function updateCourse(id, field, value){
+courses = courses.map(c=> c.id===id ? {...c, [field]: field==='credits'?Number(value):value} : c);
+computeGPA();
+}
+function addCourseRow(){
+courses.push({id:courseId++, name:'New course', credits:3, grade:'A'});
+renderCourses();
+}
+function removeCourse(id){
+courses = courses.filter(c=>c.id!==id);
+renderCourses();
+}
+function computeGPA(){
+let totalPoints=0, totalCredits=0;
+courses.forEach(c=>{ totalPoints += gradePoints[c.grade]*c.credits; totalCredits += c.credits; });
+const gpa = totalCredits ? (totalPoints/totalCredits) : 0;
+document.getElementById('gpaResult').textContent = gpa.toFixed(2);
+const homeGpa = document.getElementById('homeGpa');
+if(homeGpa) homeGpa.textContent = gpa.toFixed(2);
+}
+renderCourses();
+// ---------- Timer ----------
+let timerSeconds = 25*60;
+let timerTotal = 25*60;
+let timerRunning = false;
+let timerInterval = null;
+function formatTime(s){
+const m = Math.floor(s/60).toString().padStart(2,'0');
+const sec = (s%60).toString().padStart(2,'0');
+return m+':'+sec;
+}
+function renderHomeTimer(){
+const el = document.getElementById('homeTimer');
+if(!el) return;
+if(timerRunning){
+el.textContent = formatTime(timerSeconds) + ' remaining';
+} else if(timerSeconds < timerTotal && timerSeconds > 0){
+el.textContent = formatTime(timerSeconds) + ' paused';
+} else if(timerSeconds === 0){
+el.textContent = 'Session complete';
+} else {
+el.textContent = 'Start a session';
+}
+}
+function setTimer(mins){
+timerSeconds = mins*60;
+timerTotal = mins*60;
+timerRunning=false;
+clearInterval(timerInterval);
+document.getElementById('timerToggle').textContent='Start';
+document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+document.getElementById('timerLabel').textContent = 'Focus session';
+renderHomeTimer();
+}
+function toggleTimer(){
+const btn = document.getElementById('timerToggle');
+if(timerRunning){
+timerRunning=false; clearInterval(timerInterval); btn.textContent='Start';
+renderHomeTimer();
+} else {
+timerRunning=true; btn.textContent='Pause';
+timerInterval = setInterval(()=>{
+timerSeconds--;
+if(timerSeconds<=0){
+clearInterval(timerInterval); timerRunning=false;
+document.getElementById('timerLabel').textContent='Session complete';
+btn.textContent='Start'; timerSeconds=0;
+}
+document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+renderHomeTimer();
+},1000);
+}
+renderHomeTimer();
+}
+function resetTimer(){
+timerSeconds = timerTotal;
+timerRunning=false; clearInterval(timerInterval);
+document.getElementById('timerToggle').textContent='Start';
+document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+document.getElementById('timerLabel').textContent='Focus session';
+renderHomeTimer();
+}
+renderHomeTimer();
+// ---------- Reminders ----------
+let reminders = [
+{id:1, text:'Email professor about extension', done:false},
+{id:2, text:'Print lab report before 9am', done:false},
+];
+let reminderId = 3;
+function renderReminders(){
+const list = document.getElementById('reminderList');
+list.innerHTML='';
+reminders.forEach(r=>{
+const card = document.createElement('div');
+card.className='card';
+card.innerHTML = `
+<div class="row" style="gap:10px;">
+<div class="row" style="gap:10px;flex:1;">
+<div class="checkcircle ${r.done?'done':''}" onclick="toggleReminder(${r.id})">${r.done?'&#10003;':''}</div>
+<div class="task-title ${r.done?'done':''}" style="font-size:14px;">${r.text}</div>
+</div>
+<button class="del-x" onclick="removeReminder(${r.id})">&times;</button>
+</div>`;
+list.appendChild(card);
+});
+}
+function toggleReminder(id){
+reminders = reminders.map(r=> r.id===id ? {...r, done:!r.done} : r);
+renderReminders();
+}
+function removeReminder(id){
+reminders = reminders.filter(r=>r.id!==id);
+renderReminders();
+}
+function addReminder(){
+const input = document.getElementById('newReminderInput');
+if(!input.value.trim()) return;
+reminders.push({id:reminderId++, text:input.value.trim(), done:false});
+input.value='';
+renderReminders();
+}
+renderReminders();
 </script>
 </body>
 </html>
