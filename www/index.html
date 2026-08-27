@@ -488,7 +488,13 @@ function renderTasks(){
 }
 function renderHomeDue(){
   const list=document.getElementById('homeDue'); if(!list) return;
-  const up=tasks.filter(t=>!t.done).slice(0,3);
+  const up=tasks.filter(t=>!t.done)
+    .sort((a,b)=>{
+      if(!a.dueRaw) return 1;
+      if(!b.dueRaw) return -1;
+      return a.dueRaw.localeCompare(b.dueRaw);
+    })
+    .slice(0,3);
   if(up.length===0){ list.innerHTML='<p class="small muted" style="margin:0 0 4px;">Nothing due right now.</p>'; return; }
   list.innerHTML=up.map(t=>`<div class="card"><div class="row"><h3>${t.title}</h3><span class="tag tag-coral">${t.due}</span></div><p class="small muted" style="margin:0;">${t.course}</p></div>`).join('');
 }
@@ -498,7 +504,7 @@ function formatDueDate(s){ if(!s) return 'No date'; const [y,m,d]=s.split('-').m
 function addTask(){
   const i=document.getElementById('newTaskInput'), ci=document.getElementById('newTaskCourse'), di=document.getElementById('newTaskDue');
   if(!i.value.trim()) return;
-  tasks.push({id:taskId++,title:i.value.trim(),course:ci.value.trim()||'General',due:formatDueDate(di.value),done:false});
+  tasks.push({id:taskId++,title:i.value.trim(),course:ci.value.trim()||'General',due:formatDueDate(di.value),dueRaw:di.value||'',done:false});
   i.value=''; ci.value=''; di.value=''; renderTasks(); saveData();
 }
 // ---------- Notes ----------
