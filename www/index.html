@@ -349,9 +349,17 @@ const titles = {
   timer:['Study timer','Pick a focus block and go'],
   reminders:['Reminders','Quick nudges, no calendar needed']
 };
+function greeting(){
+  const h = new Date().getHours();
+  if(h < 12) return 'Good morning';
+  if(h < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
 let userName = '';
 function setHeader(key){
-  const title = key==='home' && userName ? titles[key][0]+', '+userName : titles[key][0];
+  const base = key==='home' ? greeting() : titles[key][0];
+  const title = key==='home' && userName ? base+', '+userName : base;
   document.getElementById('screenTitle').textContent = title;
   if(key==='home') document.getElementById('screenSub').textContent = homeSubtitle();
   else if(key==='schedule') document.getElementById('screenSub').textContent = '';
