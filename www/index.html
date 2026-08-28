@@ -267,6 +267,10 @@ display:flex;align-items:center;justify-content:center;padding:30px;
 <button class="ghost-btn" onclick="setTimer(15)">15 min</button>
 <button class="ghost-btn" onclick="setTimer(5)">5 min</button>
 </div>
+<div style="display:flex;gap:6px;justify-content:center;margin-top:10px;">
+  <input type="number" id="customMins" placeholder="Min" min="1" max="180" style="width:80px;text-align:center;">
+  <button class="ghost-btn" onclick="setCustomTimer()">Set custom</button>
+</div>
 <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
 <button class="fab-btn" id="timerToggle" onclick="toggleTimer()">Start</button>
 <button class="ghost-btn" onclick="resetTimer()">Reset</button>
@@ -595,6 +599,13 @@ function setTimer(mins){
   document.getElementById('timerDisplay').textContent=formatTime(timerSeconds);
   document.getElementById('timerLabel').textContent='Focus session';
   renderHomeTimer();
+}
+function setCustomTimer(){
+  const val = parseInt(document.getElementById('customMins').value, 10);
+  if(!val || val < 1) return;
+  const mins = Math.min(val, 180); // cap at 3 hours
+  setTimer(mins);
+  document.getElementById('customMins').value = '';
 }
 function toggleTimer(){
   const btn=document.getElementById('timerToggle');
