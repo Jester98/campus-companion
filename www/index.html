@@ -65,6 +65,14 @@ body[data-theme="light"]{
 --date-icon-filter:none;
 }
 *{box-sizing:border-box;}
+  * {
+  -webkit-tap-highlight-color: transparent;   /* kills the blue tap flash */
+  -webkit-touch-callout: none;                /* stops long-press menus */
+}
+button, .toolcard, .navbtn, .checkcircle, .back-row, .settings-gear, .section-label {
+  user-select: none;                          /* stops text-selection highlight on taps */
+  -webkit-user-select: none;
+}
 body{margin:0;background:var(--page);font-family:var(--font-body);color:var(--text);display:flex;justify-content:center;padding:32px 12px;}
 .phone{
 width:390px;height:780px;background:var(--phone-bg);border-radius:36px;
